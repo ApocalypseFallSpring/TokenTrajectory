@@ -1,0 +1,57 @@
+run_name: LLaDA-8B-Full-Finetune-Paper-Config
+train_mode: pretraining
+wandb_project:  Diff_LLM
+wandb_group: FullFinetune
+
+
+dataset:
+  train:
+    type: local
+    path: /path/to/mimir-data/train/arxiv.json
+  test:
+    type: local
+    path: /path/to/mimir-data/test/arxiv.json
+
+tokenizer:
+  identifier: /path/to/models/LLaDA-8B-Base
+  max_length: 512
+
+model:
+  identifier: /path/to/models/LLaDA-8B-Base
+  load_pretrained: true
+
+training:
+  output_dir: ./LLaDA-8B-Full-Finetune-Paper-Config
+
+  deepspeed_config: trainer/configs/ds_config.json
+
+  batch_size: 2                        # required field
+  per_device_train_batch_size: 2 
+  gradient_accumulation_steps: 8
+
+
+  learning_rate: 5. 0e-5
+  weight_decay: 0.1
+  warmup_steps: 500
+  optim: "adamw_torch"
+
+  num_train_epochs: 4
+  max_steps: -1
+
+  eval_strategy: epoch
+  save_strategy: epoch
+  logging_strategy: steps
+  logging_steps: 50
+
+  save_total_limit: 1
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+
+  bf16: true
+  fp16: false
+
+  gradient_checkpointing: true  # save memory
+
+  early_stopping_patience: 3
+  early_stopping_threshold: 0.0

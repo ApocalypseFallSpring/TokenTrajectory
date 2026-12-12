@@ -1,0 +1,57 @@
+run_name: LLaDA-8B-dp-lora-arxiv-v2
+train_mode: pretraining
+wandb_project: Diff_LLM
+wandb_group: SAMA
+
+dataset:
+  train:
+    type: local
+    path: /path/to/mimir-data/train/arxiv.json
+  test:
+    type: local
+    path: /path/to/mimir-data/test/arxiv.json
+
+tokenizer:
+  identifier: /path/to/models/LLaDA-8B-Base
+  max_length: 512 
+
+model:
+  identifier: /path/to/models/LLaDA-8B-Base
+  load_pretrained: true
+
+lora:
+  enabled: true
+  r: 1024           
+  lora_alpha: 2048
+  lora_dropout: 0.0 
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  save_merged_model_at_end: true
+
+privacy:
+  enabled: true
+  target_epsilon: 1
+  target_delta: 1.0e-5
+  max_grad_norm: 1.0
+
+training:
+  output_dir: /path/to/checkpoints/LLaDA-8B-dp-lora-0.01-arxiv_v2
+
+  batch_size: 3
+  dp_max_physical_batch_size: 1
+  gradient_accumulation_steps: 16
+
+  learning_rate: 1.0e-5
+  weight_decay: 0.1
+  warmup_steps: 500
+  num_train_epochs: 10
+  max_steps: -1
+
+  eval_strategy: epoch
+  save_strategy: epoch
+  logging_strategy: epoch
+  save_total_limit: 3 
+
+  bf16: false 
+  fp16: false

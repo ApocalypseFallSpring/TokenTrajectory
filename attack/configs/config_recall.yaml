@@ -1,0 +1,35 @@
+global:
+  load_from_base_dir: true
+  target_model: "/path/to/checkpoints/LLaDA-8B-Base-pretrained-pretraining-512-mimir-arxiv_32_5.0e-5_4epoch"
+  tokenizer: "/path/to/checkpoints/LLaDA-8B-Base-pretrained-pretraining-512-mimir-arxiv_32_5.0e-5_4epoch"
+  datasets:
+    - json_train_path: "/path/to/mimir-data/train/arxiv.json"
+      json_test_path: "/path/to/mimir-data/test/arxiv.json"
+  batch_size: 8
+  seed: 42
+  device: "cuda"
+  fpr_thresholds:
+    - 0.1
+    - 0.01
+    - 0.001
+  n_bootstrap_samples: 10
+  test_samples: null
+  max_length: 512
+  skip_nll_preprocessing: false
+
+recall:
+  module: recall
+  extra_non_member_dataset: "/path/to/extra-non-members"
+  split: "seq_len_100"
+  batch_size: 2
+  n_shots: 7
+  match_perplexity: false
+  fixed_prefix: true
+
+conrecall:
+  module: conrecall
+  extra_non_member_dataset: "/path/to/extra-non-members"
+  split: "seq_len_100"
+  batch_size: 2
+  n_shots: 7
+  match_perplexity: false

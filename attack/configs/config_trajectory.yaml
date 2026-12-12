@@ -1,0 +1,32 @@
+global:
+  load_from_base_dir: true
+  target_model: "/path/to/checkpoints/LLaDA-8B-Base-pretrained-pretraining-512-mimir-arxiv_32_5.0e-5_4epoch"
+  tokenizer: "/path/to/checkpoints/LLaDA-8B-Base-pretrained-pretraining-512-mimir-arxiv_32_5.0e-5_4epoch"
+  datasets:
+    - json_train_path: "/path/to/mimir-data/train/arxiv.json"
+      json_test_path: "/path/to/mimir-data/test/arxiv.json"
+    # - mimir_name: arxiv
+    #   split: ngram_13_0.8
+  batch_size: 8
+  seed: 42
+  device: "cuda"
+  fpr_thresholds:
+    - 0.1
+    - 0.01
+    - 0.001
+  n_bootstrap_samples: 10
+  test_samples: null
+  max_length: 512
+  skip_nll_preprocessing: true
+
+token_trajectory:
+  module: "token_trajectory"
+  batch_size: 8
+  max_length: 512
+  num_steps: 6
+  num_bins: 2
+  aggregation: "bottom_k"
+  aggregation_ratio: 0.05
+  use_reference_model: false
+  seed: 42
+  mask_schedule: linear
